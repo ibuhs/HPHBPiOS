@@ -1,0 +1,13 @@
+{
+  "title": "Harry Potter and the Half-Blood Prince",
+  "title_id": "454107FA",
+  "version": "0.0.0.1",
+  "discs": {
+    "1": {
+      "media_id": "15BE2331",
+      "executables": {
+        "default.xex": "95adcb795a777baf92bf60eacc70ad2a101d5950da75d5b385aad1d776acd11a"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+template_dir = "templates"
+
+[project]
+name = "hphbp"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+
+# sub_823CF650 (Direct3D) dispatches through a byte table at 0x82002930 with no bounds check.
+# The table holds 10 entries and 2 bytes of padding; codegen also read the float constant behind
+# it (3F870A3D) as five more entries, whose targets ran into the next function.
+[[entrypoint.switch_tables]]
+address = 0x823CF77C
+register = 10
+labels = [0x823CF804, 0x823CF810, 0x823CF81C, 0x823CF828, 0x823CF834, 0x823CF840, 0x823CF84C, 0x823CF858, 0x823CF868, 0x823CF780, 0x823CF780, 0x823CF780]
