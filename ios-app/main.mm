@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -29,7 +30,7 @@ std::vector<std::string> g_shader_store_seeding;
 class HphbpApp final : public rex::app::TitleApp {
  public:
   HphbpApp() : TitleApp("hphbp", kPPCImageConfig) {
-    hphbp::PreferSynchronousShaderCompilation();
+    hphbp::ConfigureShaders(background_shaders::Enabled(hphbp::kBackgroundByDefault));
   }
 
  protected:
